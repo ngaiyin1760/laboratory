@@ -1,7 +1,7 @@
 "use strict";
 
 const cachePrefix = "laboratory-offline-";
-const cacheName = cachePrefix + "f1-v3";
+const cacheName = cachePrefix + "f1-v4";
 const home = new URL("./", self.registration.scope);
 const index = new URL("index.html", home);
 const assets = new Set(["manifest.webmanifest", "laboratory-192.png", "laboratory-512.png", "laboratory-maskable-512.png"]
