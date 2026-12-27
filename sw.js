@@ -1,11 +1,11 @@
 "use strict";
 
 const cachePrefix = "laboratory-offline-";
-const cacheName = cachePrefix + "courses-v6";
+const cacheName = cachePrefix + "unified-v7";
 const home = new URL("./", self.registration.scope);
 const index = new URL("index.html", home);
-const rocket = new URL("rocket.html", home);
-const pages = new Map([[home.pathname,home.href],[index.pathname,home.href],[rocket.pathname,rocket.href]]);
+const legacy = new URL("rocket.html", home);
+const pages = new Map([[home.pathname,home.href],[index.pathname,home.href],[legacy.pathname,legacy.href]]);
 const assets = new Set(["manifest.webmanifest", "laboratory-192.png", "laboratory-512.png", "laboratory-maskable-512.png"]
   .map((file) => new URL(file, home).href));
 
