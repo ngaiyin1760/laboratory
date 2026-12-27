@@ -1,7 +1,7 @@
 "use strict";
 
 const cachePrefix = "laboratory-offline-";
-const cacheName = cachePrefix + "f1-v2";
+const cacheName = cachePrefix + "f1-v3";
 const home = new URL("./", self.registration.scope);
 const index = new URL("index.html", home);
 const assets = new Set(["manifest.webmanifest", "laboratory-192.png", "laboratory-512.png", "laboratory-maskable-512.png"]
@@ -10,7 +10,7 @@ const assets = new Set(["manifest.webmanifest", "laboratory-192.png", "laborator
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll([home.href, ...assets]);
+    await cache.addAll([home.href, ...assets].map((url) => new Request(url, { cache: "reload" })));
     await self.skipWaiting();
   })());
 });
@@ -27,6 +27,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== home.origin) return;
+  url.search = "";
 
   if (event.request.mode === "navigate" && [home.pathname, index.pathname].includes(url.pathname)) {
     event.respondWith((async () => {
