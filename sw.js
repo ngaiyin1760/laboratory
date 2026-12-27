@@ -1,7 +1,7 @@
 "use strict";
 
 const cachePrefix = "laboratory-offline-";
-const cacheName = cachePrefix + "unified-v7";
+const cacheName = cachePrefix + "unified-v8";
 const home = new URL("./", self.registration.scope);
 const index = new URL("index.html", home);
 const legacy = new URL("rocket.html", home);
