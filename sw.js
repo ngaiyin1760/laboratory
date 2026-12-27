@@ -1,16 +1,19 @@
 "use strict";
 
 const cachePrefix = "laboratory-offline-";
-const cacheName = cachePrefix + "f1-v5";
+const cacheName = cachePrefix + "courses-v6";
 const home = new URL("./", self.registration.scope);
 const index = new URL("index.html", home);
+const rocket = new URL("rocket.html", home);
+const pages = new Map([[home.pathname,home.href],[index.pathname,home.href],[rocket.pathname,rocket.href]]);
 const assets = new Set(["manifest.webmanifest", "laboratory-192.png", "laboratory-512.png", "laboratory-maskable-512.png"]
   .map((file) => new URL(file, home).href));
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll([home.href, ...assets].map((url) => new Request(url, { cache: "reload" })));
+    const files = [...new Set(pages.values()), ...assets];
+    await cache.addAll(files.map((url) => new Request(url, { cache: "reload" })));
     await self.skipWaiting();
   })());
 });
@@ -29,18 +32,19 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== home.origin) return;
   url.search = "";
 
-  if (event.request.mode === "navigate" && [home.pathname, index.pathname].includes(url.pathname)) {
+  const page = pages.get(url.pathname);
+  if (event.request.mode === "navigate" && page) {
     event.respondWith((async () => {
       const cache = await caches.open(cacheName);
       try {
         const response = await fetch(event.request);
         if (response.ok) {
-          await cache.put(home.href, response.clone());
+          await cache.put(page, response.clone());
           return response;
         }
-        return (await cache.match(home.href)) || response;
+        return (await cache.match(page)) || response;
       } catch (error) {
-        const cached = await cache.match(home.href);
+        const cached = await cache.match(page);
         if (cached) return cached;
         throw error;
       }
