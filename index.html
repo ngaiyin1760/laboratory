@@ -360,6 +360,43 @@ body[data-course="semiconductor"] .hero-picture { background-position: 66% 51%; 
 .progress-course .course-progress { margin-top: .18rem; }
 .progress-course progress { width: min(107px,28vw); }
 .progress-course .completion { flex: 1 0 100%; margin: 0; font-size: .88rem; }
+.chapter-strip a.industry-tab { border-inline-start: 1px solid #ded4ec; }
+.overview-industry { margin-top: 1.25rem; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1.1rem; }
+.overview-industry h2, .industry-section h2 { font-size: clamp(1.24rem,2.5vw,1.65rem); line-height: 1.3; }
+.overview-industry h2 small, .industry-section h2 small { color: var(--violet); font-weight: 700; }
+.overview-industry p, .industry-section > p { color: var(--muted); margin-top: .3rem; }
+.industry-hero { background: radial-gradient(ellipse at 92% 21%, var(--industry-light,#55387b), var(--hero-bg) 78%); }
+body[data-course="rocket"] { --industry-light: #305869; }
+body[data-course="semiconductor"] { --industry-light: #694455; }
+.industry-hero .lesson-topline > span:first-child { color: var(--course-accent); }
+.industry-hero time { font-size: .81rem; color: #f0e9fc; white-space: nowrap; }
+.industry-jump { display: inline-flex; align-items: center; min-height: 44px; margin-top: .48rem; color: #fff; font-weight: 740; text-underline-offset: 4px; }
+.industry-section { padding-block: .2rem 1rem; }
+.industry-section + .industry-section { padding-top: .62rem; }
+.industry-grid { display: grid; gap: .75rem; padding: 0; margin: .8rem 0 0; list-style: none; }
+.industry-trends { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.industry-companies { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.industry-grid > li { display: flex; flex-direction: column; padding: clamp(15px,1.7vw,22px); }
+.industry-trends > li { border-top: 3px solid var(--trend-edge,#927bbd); }
+body[data-course="rocket"] { --trend-edge: #549486; }
+body[data-course="semiconductor"] { --trend-edge: #b57658; }
+.industry-status, .industry-role { color: var(--violet); font-size: .83rem; font-weight: 750; }
+.industry-grid h3 { margin-block: .32rem .5rem; font-size: 1.13rem; line-height: 1.28; overflow-wrap: anywhere; }
+.industry-grid h3 small { color: var(--muted); font-size: .8rem; font-weight: 680; }
+.industry-detail { color: var(--muted); overflow-wrap: anywhere; }
+.industry-watch { display: grid; gap: .16rem; padding: .62rem .74rem; margin: .75rem 0 .1rem; border-radius: 8px; color: #473765; background: #f3eef9; font-size: .89rem; }
+.industry-watch strong { color: var(--violet); }
+.industry-source { margin-top: auto; padding-top: .22rem; width: fit-content; text-underline-offset: 3px; }
+.industry-company-name { display: inline-flex; align-items: center; gap: .3rem; min-height: 32px; color: var(--ink); text-underline-offset: 3px; }
+.industry-company-name:hover { color: var(--violet); }
+@media (max-width: 870px) {
+  .industry-trends { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 570px) {
+  .industry-hero h1 small { white-space: normal; }
+  .industry-companies { grid-template-columns: minmax(0,1fr); }
+  .overview-industry .button { width: fit-content; }
+}
 #overview:focus { outline: none; }
 @media (min-width: 541px) and (max-width: 790px) {
   .topbar { grid-template-columns: max-content minmax(0,1fr) max-content; gap: .5rem; }
@@ -456,6 +493,14 @@ body[data-course="semiconductor"] .hero-picture { background-position: 66% 51%; 
           </div>
         </div>
         <div class="anatomy-markers" id="semiconductor-part-controls" role="group" aria-label="選擇製造階段"></div>
+      </section>
+
+      <section class="panel overview-industry" aria-labelledby="industry-preview-title">
+        <div>
+          <h2 id="industry-preview-title">產業與未來 <small lang="en">(Industry Outlook)</small></h2>
+          <p id="industry-preview"></p>
+        </div>
+        <a class="button secondary" id="industry-open" href="#f1/industry">看產業與未來 →</a>
       </section>
 
       <section class="panel" id="laboratory-progress" aria-labelledby="laboratory-progress-title" tabindex="-1">
@@ -675,6 +720,24 @@ body[data-course="semiconductor"] .hero-picture { background-position: 66% 51%; 
           <p class="race-result" id="semiconductor-feedback" role="status"></p>
         </section>
       </div>
+    </section>
+
+    <section class="chapter-view" id="industry-view" aria-labelledby="industry-title" tabindex="-1" hidden>
+      <div class="lesson-hero industry-hero">
+        <div class="lesson-topline"><span id="industry-course"></span><time datetime="2026-12-28">更新於 2026 年 12 月</time></div>
+        <h1 id="industry-title">產業與未來 <small lang="en">(Industry Outlook)</small></h1>
+        <p id="industry-intro"></p>
+        <a class="industry-jump" id="industry-company-jump" href="#f1/industry/companies">直接看相關公司 ↓</a>
+      </div>
+      <section class="industry-section" aria-labelledby="industry-trends-title">
+        <h2 id="industry-trends-title">未來發展方向 <small lang="en">(Future Directions)</small></h2>
+        <ul class="industry-grid industry-trends" id="industry-trends"></ul>
+      </section>
+      <section class="industry-section" id="industry-company-section" aria-labelledby="industry-companies-title" tabindex="-1">
+        <h2 id="industry-companies-title">相關公司 <small lang="en">(Companies)</small></h2>
+        <p id="industry-companies-intro"></p>
+        <ul class="industry-grid industry-companies" id="industry-companies"></ul>
+      </section>
     </section>
   </main>
   <footer class="shell footer"><strong>Laboratory</strong><a id="footer-overview" href="#main">返回課程總覽</a></footer>
@@ -2039,7 +2102,7 @@ const rocketCourse = (() => {
       }
     },
     {
-      id:"future", name:"發展方向", english:"Future Directions", title:"為下一代任務選擇技術",
+      id:"future", name:"未來任務", english:"Future Mission Lab", title:"為下一代任務選擇技術",
       brief:"這艘月球着陸器已到地球軌道，但還要補充推進劑才可出發。哪項技術最直接解決這次任務的瓶頸？",
       science:[
         ["快速重用 (Rapid Reusability)", "縮短檢查、整備和地面作業，以及提高引擎和熱防護的耐用程度，有助較頻密地再飛。"],
@@ -2861,6 +2924,156 @@ const semiconductorCourse = (() => {
   });
 })();
 
+const industryBriefs = {
+  f1: {
+    preview:"從主動空力到 2030 動力單元，看看賽車廠商各自負責甚麼。",
+    intro:"從 2026 賽車的新設計出發，看看車隊如何分配能量、調整空力，以及下一輪規則會改變甚麼。",
+    companiesIntro:"車隊設計底盤、營運賽車；動力單元 (Power Unit) 可由自己研發，也可向另一家廠商採購。",
+    trends:[
+      {
+        name:"混合動力與能量管理", english:"Hybrid Energy Management", status:"2027–28 · 調整獲通過",
+        detail:"在 2026 年的新混合動力架構下，車手需要更仔細管理每圈電量。2027 至 2028 年的規則調整會逐步重配內燃機與電能回收系統 (ERS) 的輸出，讓車隊有更大空間管理能量。",
+        watch:"留意車手在哪些路段回收電能，又在哪些出彎或直路加速時釋放。",
+        source:["Formula 1 · 2027–28 規則調整","https://www.formula1.com/en/latest/article/fias-wmsc-ratifies-f1-regulatory-changes-for-2027-and-2028.ACyRcPvBKo8LRiOleCSJU"]
+      },
+      {
+        name:"主動空氣動力學", english:"Active Aerodynamics", status:"2026 · 已採用",
+        detail:"前翼和尾翼可在指定路段切換至低阻力設定，過彎時則維持下壓力。接下來的工程重點是把翼面切換、電力輸出與車身平衡配合好。",
+        watch:"用直路速度配合彎速觀察成效。尾速提高之後，也要看入彎時的穩定性。",
+        source:["Formula 1 · 主動空力術語","https://www.formula1.com/en/latest/article/explained-the-new-key-terms-for-formula-1s-new-for-2026-rules.3T5BU6TC9quGcIpGzoWkY0"]
+      },
+      {
+        name:"V8 混合動力與可持續燃料", english:"V8 Hybrid and Sustainable Fuel", status:"2030 · 框架已批准",
+        detail:"國際汽車聯會 (FIA) 批准的框架包括 2.1 公升渦輪增壓 V8、混合動力與先進可持續燃料。技術細則仍待制定，動力系統和底盤設計都會受它們影響。",
+        watch:"留意最終電力輸出、重量和燃料規格。評估燃料也要看原料和製造過程的排放。",
+        source:["FIA · 2030 動力單元框架","https://www.fia.com/news/rally-super-licences-and-new-era-v8s-formula-1-confirmed-final-fia-world-motor-sport-council"]
+      }
+    ],
+    companies:[
+      {name:"Mercedes-AMG HPP", role:"原廠與客戶動力單元", detail:"Mercedes 的高性能動力部門，為原廠車隊及 McLaren、Williams 和 Alpine 等客戶提供動力單元。", url:"https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-the-new-power-units.14jfv7a36905uDJDdNyfQd"},
+      {name:"Ferrari", role:"原廠車隊與動力單元", detail:"同時研發底盤和動力單元。除了原廠車隊，2026 年也供應 Haas 和 Cadillac。", url:"https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-the-new-power-units.14jfv7a36905uDJDdNyfQd"},
+      {name:"Honda Racing Corporation", role:"原廠動力合作", detail:"Honda 的賽車部門 (HRC) 自 2026 年成為 Aston Martin 的原廠動力合作夥伴，兩者分工開發動力單元與賽車。", url:"https://honda.racing/features/honda-2026-motorsports-program-overview"},
+      {name:"Red Bull Ford Powertrains", role:"聯合開發混合動力", detail:"Red Bull Powertrains 與 Ford 合作研發混合動力單元，供應 Red Bull Racing 和 Racing Bulls。", url:"https://corporate.ford.com/corporate/corporate/articles/electrification/ford-returns-to-formula-1/"},
+      {name:"Audi", role:"原廠車隊與動力單元", detail:"Audi 以原廠身份參賽。瑞士 Hinwil 負責賽車底盤，德國 Neuburg 負責動力單元。", url:"https://uploads.audi-mediacenter.com/system/production/uploaded_files/37832/file/932688c9b7988581b5471aefa5e40c9f63d7842b/260424_BasicInfo_Audi_F1_EN.pdf?1777037403=#page=24"},
+      {name:"Cadillac / General Motors", role:"新車隊與未來動力供應商", detail:"Cadillac 於 2026 年加入 F1，初期採用 Ferrari 動力單元。GM 正為車隊開發自家動力單元，車隊資料目前列出的目標是 2030 年。", url:"https://www.formula1.com/en/teams/cadillac"}
+    ]
+  },
+  rocket: {
+    preview:"比較回收再飛、在軌補給與登月方案，認識幾家主要開發商。",
+    intro:"回收只是第一步。要令太空運輸更頻密，還要證明硬件可以反覆再飛，並讓多次發射組成可靠的任務。",
+    companiesIntro:"有些公司專注發射服務，有些同時開發登月器、太空船或可回收技術。用它們正在驗證的能力來比較。",
+    trends:[
+      {
+        name:"由回收到例行再飛", english:"Recovery to Reflight", status:"第一級已投入營運 · 整箭仍在試飛",
+        detail:"Falcon 9 已把第一級回收用於商業任務。Starship 第 16 次試飛回收了兩級。要把整箭回收變成例行再飛，還要縮短隔熱瓦 (Heat Shield Tiles)、引擎和結構的檢查與整備時間。",
+        watch:"追蹤同一件飛行硬件的再飛次數、兩次飛行之間的時間，以及要更換多少部件。",
+        source:["SpaceX · Starship 第 16 次試飛","https://www.spacex.com/launches/starship-flight-16/"]
+      },
+      {
+        name:"在軌補給", english:"In-Orbit Refuelling", status:"任務架構 · 待完整示範",
+        detail:"SpaceX 的登月方案規劃在近地軌道 (LEO) 匯集低溫推進劑，再補給登月器。工程難點包括長時間儲存、交會對接，以及在微重力下可靠地轉移液體。",
+        watch:"分清同一艘飛船內的轉移試驗、兩艘飛船之間的補給，以及多次補給的完整任務示範。",
+        source:["NASA · 登月器與在軌補給方案","https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/"]
+      },
+      {
+        name:"多次發射組成登月任務", english:"Multi-Launch Lunar Missions", status:"任務架構 · 待完整示範",
+        detail:"NASA 公布的近期 Blue Moon 登月方案採用多個轉移級 (Transfer Stages)，在軌對接後分段推進。Starship 方案則透過軌道補給為登月器加注。兩者需要協調不同的發射、對接及人員轉乘。",
+        watch:"比較所需發射和對接次數、任務時機的彈性，以及無人示範的進度。",
+        source:["NASA · Blue Origin 與 SpaceX 任務設計","https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/"]
+      }
+    ],
+    companies:[
+      {name:"SpaceX", role:"軌道發射與重用", detail:"營運 Falcon 9，讓第一級在陸地或海上平台回收再用。同時開發 Starship，驗證更完整的重用與登月運輸。", url:"https://www.spacex.com/vehicles/falcon-9/fairing"},
+      {name:"Blue Origin", role:"大型發射器與登月器", detail:"開發採用可回收第一級的 New Glenn 軌道火箭，也為 NASA 的載人登月系統開發 Blue Moon。", url:"https://www.blueorigin.com/new-glenn"},
+      {name:"Rocket Lab", role:"小型發射與中型火箭", detail:"以 Electron 提供小型衛星發射服務；Neutron 的設計則面向較重的載荷和多衛星部署，第一級可回收。", url:"https://rocketlabcorp.com/launch/neutron/"},
+      {name:"ArianeGroup", role:"歐洲運載火箭與技術示範", detail:"參與 Ariane 運載火箭開發。作為歐洲太空總署 (ESA) 的主要承包商，開發 Themis 可重用火箭級示範器。", url:"https://www.esa.int/articles/about-us/directorates/space-transportation/themis"}
+    ]
+  },
+  semiconductor: {
+    preview:"認識背面供電、高頻寬記憶體及先進光刻，掌握晶片供應鏈的分工。",
+    intro:"提升效能有幾條路：改善電晶體和供電、讓運算更靠近記憶體，或用更精細的光刻製造關鍵層。",
+    companiesIntro:"一顆晶片通常要經過多家公司的工具、設計、製造和封裝。以下按它們在供應鏈的主要角色排列。",
+    trends:[
+      {
+        name:"電晶體與背面供電", english:"Gate-All-Around and Backside Power", status:"製程已導入 · 擴大量產",
+        detail:"環繞閘極 (GAA) 用閘極包住通道，改善控制能力。背面供電 (Backside Power Delivery) 將部分電源走線移到晶圓背面，騰出正面的訊號走線空間，也可減少供電路徑上的電壓下降。",
+        watch:"比較同功耗下的效能、可量產產品，以及良率和產能。製程節點名稱本身不足以比較。",
+        source:["Intel Foundry · 18A 的 RibbonFET 與 PowerVia","https://www.intel.com/content/www/us/en/foundry/process/18a.html"]
+      },
+      {
+        name:"小晶片、高頻寬記憶體與先進封裝", english:"Chiplets, HBM and Advanced Packaging", status:"已用於產品 · 整合密度提高",
+        detail:"小晶片 (Chiplets) 可用不同製程製造，再封在一起。高頻寬記憶體 (HBM) 把 DRAM 晶粒疊起來，放在處理器附近，提供更大的資料頻寬。封裝團隊也要解決散熱和多晶粒良率問題。",
+        watch:"比較記憶體頻寬、封裝散熱、每套合格模組的成本，以及供應量。",
+        source:["台積電 · 3DFabric 先進封裝","https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm"]
+      },
+      {
+        name:"高數值孔徑極紫外光刻", english:"High-NA EUV Lithography", status:"設備已推出 · 導入按製程而異",
+        detail:"提高數值孔徑 (Numerical Aperture, NA) 有助用光刻印出更細的圖案。高數值孔徑 EUV 可在部分關鍵層減少多重圖案化 (Multi-patterning) 的步驟，晶圓廠仍要衡量設備、流程和成本。",
+        watch:"看技術用於哪些層、每小時可處理多少晶圓，以及每顆合格晶粒的成本。",
+        source:["ASML · 高數值孔徑 EUV","https://www.asml.com/en/company/stories/2024/5-things-high-na-euv"]
+      }
+    ],
+    companies:[
+      {name:"Synopsys", role:"電子設計自動化 (EDA)", detail:"提供晶片設計與驗證工具，協助工程師把邏輯設計變成可交付晶圓廠的版圖。", url:"https://www.synopsys.com/glossary/what-is-electronic-design-automation.html"},
+      {name:"NVIDIA", role:"無廠晶片設計 (Fabless)", detail:"設計圖像處理器 (GPU) 及資料中心加速器，並與外部製造和封裝夥伴合作，把設計轉成產品。", url:"https://www.nvidia.com/en-us/data-center/"},
+      {name:"ASML", role:"光刻設備 (Lithography Equipment)", detail:"向晶圓廠提供極紫外光 (EUV) 和深紫外光 (DUV) 光刻系統，讓電路圖案精準曝光。", url:"https://www.asml.com/en/products/euv-lithography-systems"},
+      {name:"台積電 (TSMC)", role:"晶圓代工 (Foundry)", detail:"替客戶製造晶片，也提供 CoWoS 等先進封裝，把運算晶粒和記憶體整合。", url:"https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm"},
+      {name:"三星電子 (Samsung Electronics)", role:"晶圓代工與記憶體", detail:"同時有代工和記憶體業務。Samsung Foundry 以環繞閘極 (GAA) 技術製造先進邏輯晶片。", url:"https://semiconductor.samsung.com/foundry/process-technology/logic-node/"},
+      {name:"Intel", role:"晶片設計、製造與代工", detail:"設計 CPU，也透過 Intel Foundry 發展晶圓代工。Intel 18A 結合 RibbonFET 環繞閘極與 PowerVia 背面供電。", url:"https://www.intel.com/content/www/us/en/foundry/process/18a.html"},
+      {name:"SK 海力士 (SK hynix)", role:"記憶體 (Memory)", detail:"製造 DRAM 及高頻寬記憶體 (HBM)，用垂直堆疊提高資料傳輸頻寬。", url:"https://product.skhynix.com/products/dram/hbm.go"},
+      {name:"日月光 (ASE)", role:"委外封裝與測試 (OSAT)", detail:"接收已加工的晶圓或晶粒，為客戶提供封裝和測試，也發展多晶粒整合。", url:"https://ase.aseglobal.com/3d-ic-packaging/"}
+    ]
+  }
+};
+
+function industryPath(id) {
+  return "#"+id+"/industry";
+}
+
+function industryText(tag,text,className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function industrySource(name,url,className) {
+  const link = industryText("a",name+" ↗",className);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function renderIndustry(id,course) {
+  const brief = industryBriefs[id];
+  lab("industry-preview").textContent = brief.preview;
+  lab("industry-open").href = industryPath(id);
+  lab("industry-company-jump").href = industryPath(id)+"/companies";
+  lab("industry-course").textContent = course.name+" ("+course.english+")";
+  lab("industry-intro").textContent = brief.intro;
+  lab("industry-companies-intro").textContent = brief.companiesIntro;
+  lab("industry-trends").replaceChildren(...brief.trends.map(({name,english,status,detail,watch,source}) => {
+    const card = industryText("li","","panel");
+    const heading = industryText("h3",name+" ");
+    const englishTerm = industryText("small","("+english+")");
+    englishTerm.lang = "en";
+    heading.append(englishTerm);
+    const takeaway = industryText("p","","industry-watch");
+    takeaway.append(industryText("strong","觀察指標 (What to Watch)"),industryText("span",watch));
+    card.append(industryText("p",status,"industry-status"),heading,
+      industryText("p",detail,"industry-detail"),takeaway,industrySource(...source,"course-source industry-source"));
+    return card;
+  }));
+  lab("industry-companies").replaceChildren(...brief.companies.map(({name,role,detail,url}) => {
+    const card = industryText("li","","panel");
+    const heading = industryText("h3","");
+    heading.append(industrySource(name,url,"industry-company-name"));
+    card.append(industryText("p",role,"industry-role"),heading,industryText("p",detail,"industry-detail"));
+    return card;
+  }));
+}
+
 courses = {
   f1: {
     ...f1Course, name: "F1 賽車工程", english: "F1 Engineering", overview: "#main",
@@ -2915,12 +3128,16 @@ function renderProgress() {
 }
 
 function mountChapters(course) {
-  const entries = [{id:"", name:"總覽", href:course.overview}, ...course.chapters];
+  const entries = [{id:"", name:"總覽", href:course.overview}, ...course.chapters,
+    {id:"industry", name:"產業與未來", href:industryPath(activeCourse)}];
   headerTabs.replaceChildren(...entries.map(({id,name,href},index) => {
     const link = document.createElement("a");
     link.href = href;
     link.dataset.chapter = id;
-    if (index) {
+    if (id === "industry") {
+      link.classList.add("industry-tab");
+      link.setAttribute("aria-label","產業與未來 (Industry Outlook)");
+    } else if (index) {
       const badge = document.createElement("span");
       badge.setAttribute("aria-hidden","true");
       link.append(badge);
@@ -2935,7 +3152,7 @@ function mountChapters(course) {
 function markChapters(activeChapter) {
   const {done} = savedProgress.get(activeCourse);
   for (const [index,link] of Array.from(headerTabs.children).entries()) {
-    if (index) {
+    if (index && link.dataset.chapter !== "industry") {
       const complete = done.has(link.dataset.chapter);
       link.classList.toggle("done",complete);
       link.firstChild.textContent = complete ? "✓" : String(index).padStart(2,"0");
@@ -2988,6 +3205,7 @@ function activateCourse(id, course) {
   lab("brand").href = course.overview;
   lab("footer-overview").href = course.overview;
   mountChapters(course);
+  renderIndustry(id,course);
   renderProgress();
 }
 
@@ -3001,14 +3219,21 @@ function route(moveFocus = false) {
   for (const [name,details] of Object.entries(courses)) {
     if (name !== id) details.views.forEach((view) => { lab(view).hidden = true; });
   }
-  const {isOverview,view,chapter,target,title} = course.show(anchor);
+  const lesson = course.show(anchor);
   const overview = lab("overview");
-  overview.hidden = !isOverview;
-  markChapters(chapter);
+  const industry = lab("industry-view");
+  const outlookAnchor = id+"/industry";
+  const companiesOpen = anchor === outlookAnchor+"/companies";
+  const industryOpen = anchor === outlookAnchor || companiesOpen;
+  overview.hidden = !lesson.isOverview || industryOpen;
+  industry.hidden = !industryOpen;
+  markChapters(industryOpen ? "industry" : lesson.chapter);
   showActiveTab();
-  document.title = title+" · Laboratory";
+  document.title = industryOpen ? "產業與未來 · "+course.name+" · Laboratory" : lesson.title+" · Laboratory";
 
-  const destination = target || (isOverview ? overview : view);
+  const target = companiesOpen ? lab("industry-company-section") : lesson.target;
+  const content = industryOpen ? industry : lesson.isOverview ? overview : lesson.view;
+  const destination = target || content;
   if (moveFocus) {
     if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1;
     destination.focus({preventScroll:true});
