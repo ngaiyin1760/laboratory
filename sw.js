@@ -1,7 +1,7 @@
 "use strict";
 
 const cachePrefix = "laboratory-offline-";
-const cacheName = cachePrefix + "unified-v10";
+const cacheName = cachePrefix + "unified-v11";
 const home = new URL("./", self.registration.scope);
 const index = new URL("index.html", home);
 const legacy = new URL("rocket.html", home);
@@ -20,9 +20,9 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
+    await self.clients.claim();
     const old = (await caches.keys()).filter((name) => name.startsWith(cachePrefix) && name !== cacheName);
     await Promise.all(old.map((name) => caches.delete(name)));
-    await self.clients.claim();
   })());
 });
 
