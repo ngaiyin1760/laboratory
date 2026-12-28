@@ -529,11 +529,11 @@ body[data-course="semiconductor"] { --trend-edge: #b57658; }
       <div class="lesson-hero">
         <div class="lesson-topline"><span>第 1 課 · 約 5 分鐘</span><span class="reward" id="aero-xp">+300 XP</span></div>
         <h1 id="lesson-title">空氣動力學 <small lang="en">(Aerodynamics)</small></h1>
-        <p>賽車為甚麼需要翅膀？先在風洞觀察車速和尾翼的影響，再試跑一圈。</p>
+        <p>在風洞比較尾翼角度 (Rear-Wing Angle) 和車速的影響，再用一圈模擬看直路與彎位的取捨。</p>
         <nav class="aero-jumps" aria-label="本課環節"><a href="#wind">風洞實驗</a><a href="#race">一圈挑戰</a><a href="#concepts">工程原理</a><a href="#quiz">維修區小測</a></nav>
       </div>
       <div class="section-head">
-        <div><h2>把風變成圈速</h2><p>先在風洞觀察車速與尾翼的影響，再到賽道試跑。</p></div>
+        <div><h2>把風變成圈速</h2><p>同一套調校 (Setup)，在長直路和慢彎可以有截然不同的表現。</p></div>
         <a class="text-link" href="#concepts">先看原理</a>
       </div>
       <div class="activity-grid">
@@ -599,13 +599,13 @@ body[data-course="semiconductor"] { --trend-edge: #b57658; }
       <section class="panel concepts" id="concepts" aria-labelledby="concepts-title">
         <div class="section-head compact"><div><h2 id="concepts-title">空氣動力學 <small lang="en">(Aerodynamics)</small></h2></div></div>
         <div class="concept-grid">
-          <div><span class="concept-icon" aria-hidden="true">↓</span><h3>下壓力 <small lang="en">(Downforce)</small></h3><p>前翼、尾翼和車底的氣流會把車壓向路面，增加輪胎可用的抓地力 (Grip)，讓賽車能以更高速度過彎。</p></div>
-          <div><span class="concept-icon" aria-hidden="true">←</span><h3>空氣阻力 <small lang="en">(Drag)</small></h3><p>空氣阻力的方向與車頭相反。把尾翼調高，通常會同時增加下壓力和阻力，直路末段的車速可能因此下降。</p></div>
-          <div><span class="concept-icon" aria-hidden="true">²</span><h3>車速的平方 <small lang="en">(Speed Squared)</small></h3><p>如果空氣密度和車身設定不變，車速加倍，下壓力和空氣阻力都會變成原來的四倍。</p></div>
+          <div><span class="concept-icon" aria-hidden="true">↓</span><h3>下壓力 <small lang="en">(Downforce)</small></h3><p>前翼、尾翼和車底造成上下壓力差 (Pressure Difference)，讓輪胎能承受更大的過彎橫向力 (Lateral Force)。</p></div>
+          <div><span class="concept-icon" aria-hidden="true">←</span><h3>空氣阻力 <small lang="en">(Drag)</small></h3><p>尾翼的攻角 (Angle of Attack) 加大，通常會同時增加下壓力和空氣阻力。引擎功率相同時，阻力愈大，直路尾速 (Top Speed) 通常愈低。</p></div>
+          <div><span class="concept-icon" aria-hidden="true">²</span><h3>車速的平方 <small lang="en">(Speed Squared)</small></h3><p>空氣密度固定時，相對風速加倍，動壓 (Dynamic Pressure) 就變成四倍；氣動係數不變時，下壓力和阻力也按同一比例增加。</p></div>
         </div>
         <ul class="science">
           <li><strong>地面效應 (Ground Effect)</strong>　車底氣壓較低時，車身上下的壓力差會產生下壓力。車底離地高度 (Ride Height) 一變，下壓力也可能改變。</li>
-          <li><strong>氣動平衡 (Aerodynamic Balance)</strong>　即使總下壓力相同，前後軸的分配不同，也會影響過彎時哪一端的輪胎先達到抓地極限。</li>
+          <li><strong>氣動平衡 (Aerodynamic Balance)</strong>　總下壓力相同，前後分配也可不同。若前輪先達到抓地極限，車頭會較難轉入彎，這就是轉向不足 (Understeer)。</li>
         </ul>
         <details>
           <summary>模擬假設與資料來源</summary>
@@ -1202,8 +1202,8 @@ const f1Course = (() => {
       brief: "還有 12 圈。選一套乾地光頭胎 (Slick Tyres) 跑到終點，看看哪套輪胎的總用時最短。",
       science: [
         ["輪胎配方 (Tyre Compound)", "軟胎通常能跑出較快的單圈，硬胎則較耐用。每站的軟、中、硬是該站三種乾地胎配方的相對稱呼。"],
-        ["工作溫度範圍 (Operating Window)", "輪胎過冷或過熱都會影響抓地力。暖胎和減少打滑，有助輪胎在合適的溫度範圍內工作。"],
-        ["性能衰退 (Degradation)", "第一圈最快的輪胎，到第十二圈未必仍最快。比較策略時，要算整段用時。"]
+        ["工作溫度範圍 (Operating Window)", "太冷時抓地力 (Grip) 較低，太熱則可能加快性能衰退。暖胎 (Tyre Warm-up) 和控制打滑，有助輪胎留在合適的溫度範圍。"],
+        ["性能衰退 (Degradation)", "胎面磨耗 (Tyre Wear) 是橡膠被磨掉，性能衰退則反映圈速劣化，也可由過熱引起。選胎看整段用時 (Stint Time)，因為後段掉速會抵銷首圈優勢。"]
       ],
       source: ["Formula 1 · 輪胎入門", "https://www.formula1.com/en/latest/article/the-beginners-guide-to-formula-1-tires.61SvF0Kfg29UR2SPhakDqd"],
       model: "模擬把每種輪胎的單圈用時按固定幅度逐圈增加，並省略胎溫、胎壓和其他賽車的影響。",
@@ -1227,8 +1227,8 @@ const f1Course = (() => {
       id: "brakes", name: "煞車", english: "Braking", xp: 100,
       brief: "以 300 km/h 開始全力煞車。調整前軸分到的煞車力，避免前輪或後輪鎖死 (Lock-up)。",
       science: [
-        ["載荷轉移 (Load Transfer)", "煞車時，前輪承受的垂直力增加，後輪的減少。因此前輪通常能承擔較多煞車力。"],
-        ["煞車比例 (Brake Bias)", "給前輪的煞車力過多，前輪可能先鎖死 (Lock-up)。後輪煞車力過多也一樣。鎖死的輪胎會在路面滑行，難以提供轉向所需的抓地力。"],
+        ["載荷轉移 (Load Transfer)", "煞車時，前輪的垂直載荷 (Vertical Load) 增加，後輪則減少。其他條件相同時，重心 (Centre of Gravity) 愈高或軸距 (Wheelbase) 愈短，載荷轉移愈大。"],
+        ["煞車比例 (Brake Bias)", "前後煞車力要配合兩軸當時的抓地力。某一軸分到過多煞車力，輪胎可能先鎖死 (Lock-up)；前輪一旦鎖死，入彎就很難照原定方向走。"],
         ["動能 (Kinetic Energy)", "同一部車以兩倍速度行駛，煞停時需要消散或回收的動能會變成四倍。"]
       ],
       source: ["Formula 1 · 煞車比例與線控煞車", "https://www.formula1.com/en/latest/article/f1-glossary-a-e.1MFONigMlQSbSQtpP7YCy2"],
@@ -1255,9 +1255,9 @@ const f1Course = (() => {
       id: "suspension", name: "懸掛", english: "Suspension", xp: 100,
       brief: "駛過 14 mm 高的路肩 (Kerb)。讓車底至少離地 5 mm，同時保住至少 85 分的抓地評分。",
       science: [
-        ["彈簧與阻尼器 (Spring and Damper)", "彈簧支撐車身並緩衝起伏，阻尼器讓壓縮或回彈後的振動更快平息。"],
+        ["彈簧與阻尼器 (Spring and Damper)", "彈簧支撐車身；阻尼器控制懸掛壓縮 (Compression) 和回彈 (Rebound) 的速度，減少車輪越過路肩後持續跳動。"],
         ["車底離地高度 (Ride Height)", "車底與地面的距離會影響車底氣流。車身過低，遇到起伏就容易觸底。"],
-        ["機械抓地力 (Mechanical Grip)", "較軟的懸掛有助輪胎跟隨路面起伏。較硬的設定可減少車身起伏，讓離地高度較穩定。"]
+        ["機械抓地力 (Mechanical Grip)", "軟懸掛讓車輪較容易貼着起伏路面。硬一點則可減少車身俯仰 (Pitch)，但若輪胎越過路肩時跳起，瞬間抓地力便會下降。"]
       ],
       source: ["Formula 1 · F1 懸掛系統", "https://www.formula1.com/en/latest/article/explainer-whats-the-difference-between-pull-rod-and-push-rod-suspension.1I3wL4LEL0nQZbKZbx1Dhz"],
       model: "模擬以路肩高度代表路面起伏，並用簡化的關係估算車底離地高度和抓地評分。",
@@ -1282,11 +1282,11 @@ const f1Course = (() => {
       id: "power", name: "混合動力", english: "Hybrid Power", xp: 100,
       brief: "電池起始有 1.20 MJ。出彎時至少用 0.75 MJ 加速，再留至少 0.40 MJ 給下一段。",
       science: [
-        ["動力單元 (Power Unit)", "內燃引擎 (Internal Combustion Engine, ICE)、電池和電動機協同工作。電動機可輔助驅動，也可在回收能量時替電池充電。"],
-        ["動能回收 (Energy Recovery)", "動能回收馬達發電機 (MGU-K) 可在煞車時把部分動能轉成電能，儲存在電池。"],
+        ["動力單元 (Power Unit)", "內燃引擎 (Internal Combustion Engine, ICE) 驅動賽車，電動馬達按需要輔助。控制系統以電池荷電狀態 (State of Charge, SoC) 管理還有多少能量可用。"],
+        ["動能回收 (Energy Recovery)", "馬達發電機 (Motor Generator Unit–Kinetic, MGU-K) 在煞車時可作為發電機，把部分動能轉為電能。回收的能量受電池餘量及賽事規則限制。"],
         ["能量與功率 (Energy and Power)", "能量是手上的預算，功率是花掉預算的速度。若在 5 秒內均勻用掉 0.75 MJ，平均功率就是 150 kW。"]
       ],
-      source: ["Formula 1 · 2026 動力單元", "https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-necessitate-to-know-about-f1s-new-power-units.14jfv7a36905uDJDdNyfQd"],
+      source: ["Formula 1 · 2026 動力單元", "https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-the-new-power-units.14jfv7a36905uDJDdNyfQd"],
       model: "模擬假設電能在 5 秒內均勻輸出，省略能量損耗和實際的賽事限制。",
       controls: [choice("deploy", "電能輸出 (Deployment)", .35, energySettings),
                  dial("charge", "起始電能 (Starting Energy)", 1.2, .5, 2, .1, "MJ")],
@@ -1309,12 +1309,12 @@ const f1Course = (() => {
       id: "strategy", name: "進站策略", english: "Pit Strategy", xp: 100,
       brief: "還有 12 圈，車上仍是舊胎。把進站時間也算進去，找出最快到達終點的方案。",
       science: [
-        ["進站損失 (Pit Loss)", "進站損失包括減速進入維修區、限速行駛、換胎和加速返回賽道的時間。"],
-        ["先進站搶位 (Undercut)", "比對手早進站，用新胎跑出較快的圈速，等對手進站後就有機會超前。遇上慢車或新胎未暖，這個優勢就可能消失。"],
+        ["進站損失 (Pit Loss)", "進站損失包含進出維修區、限速行駛和換胎。比較相同兩個位置，才算得出進站相對於繼續跑的時間代價。"],
+        ["先進站搶位 (Undercut)", "比對手早進站，利用沒有慢車阻擋的前方空間 (Clean Air) 跑快一圈。若出站圈 (Out-lap) 的輪胎未暖，這個優勢可能消失。"],
         ["延後進站搶位 (Overcut)", "如果舊胎的圈速仍快，或對手的新胎需要暖胎，多留在賽道幾圈有機會拉開差距，進站後仍能領先。"]
       ],
       source: ["Formula 1 · 進站時機實例", "https://www.formula1.com/en/latest/article/jolyon-palmers-analysis-singapore-and-the-art-of-undercutting.1NgVyVsZnHTDEA9wi0s5lW"],
-      model: "模擬以理想圈速為基準，進站固定多用 20 秒，並假設不受其他賽車或安全車影響。",
+      model: "模型固定進站損失為 20 秒。實戰若有安全車 (Safety Car)，場上賽車減速，進站的相對時間損失通常會降低。",
       controls: [choice("pit", "換胎時機 (Pit Timing)", "stay", [["now", "現在"], ["later", "三圈後"], ["stay", "留在場上"]]),
                  dial("laps", "剩餘圈數 (Laps Remaining)", 12, 4, 14, 1, "圈")],
       evaluate({ pit, laps }) {
@@ -1336,9 +1336,9 @@ const f1Course = (() => {
       id: "final", name: "工程師挑戰", english: "Race Engineer Challenge", xp: 200,
       brief: "在乾地賽道跑 12 圈，當中有多條長直路。把總用時控制在 1,096 秒內，並保留至少 0.40 MJ 電能。",
       science: [
-        ["設定取捨 (Setup Trade-off)", "長直路通常適合低阻力的尾翼設定。選胎則要看整段用時。每次只改一個設定，比較容易找出差別。"],
+        ["設定取捨 (Setup Trade-off)", "用初始設定作比較基準 (Baseline)。每次只改尾翼、輪胎或電能輸出其中一項，才容易把圈速變化歸因於該設定。"],
         ["剩餘電能 (Energy Reserve)", "增加電能輸出可以加快這一段，但下一段也要用電。先留足所需電能，再比較圈速。"],
-        ["遙測數據 (Telemetry)", "工程師會同時看用時、車速和能量讀數，確認調校達到預期效果。"]
+        ["遙測數據 (Telemetry)", "把圈速 (Lap Time) 拆成分段時間 (Sector Times)，配合車速、電能讀數一起看。直路省下的時間，可能在入彎或出彎時輸回去。"]
       ],
       model: "模擬從 12 圈的輪胎用時出發，再計入尾翼和電能輸出的影響。情境及讀數只供教學。",
       controls: [choice("wing", "尾翼 (Rear Wing)", "high", aeroSettings),
@@ -1970,11 +1970,11 @@ const rocketCourse = (() => {
       id:"thrust", name:"火箭推力", english:"Rocket Thrust", title:"讓火箭離台",
       brief:"調整推力和載荷，讓示範火箭以 1.1 至 1.5 的推重比離台。",
       science:[
-        ["作用與反作用 (Action and Reaction)", "火箭向後噴出氣體，氣體同時給火箭向前的力。這是牛頓第三定律 (Newton’s Third Law)。"],
-        ["推進劑 (Propellant)", "典型液體化學火箭攜帶燃料 (Fuel) 和氧化劑 (Oxidiser)，因此即使在真空也能工作。"],
-        ["推重比 (Thrust-to-Weight Ratio)", "把向上的推力除以火箭重量。垂直離台時，推重比必須大於 1，才有向上的淨加速度。"]
+        ["作用與反作用 (Action and Reaction)", "火箭向後噴出氣體，排氣帶走的動量 (Momentum) 愈多，火箭獲得的反作用愈大。每秒噴出的質量是質量流率 (Mass Flow Rate)。"],
+        ["推進劑 (Propellant)", "液體化學火箭自帶燃料 (Fuel) 和氧化劑 (Oxidiser)，在真空也可燃燒。比衝 (Specific Impulse, Isp) 衡量每單位推進劑重量可提供多少衝量。"],
+        ["推重比 (Thrust-to-Weight Ratio)", "推力除以重量就是推重比。垂直離台時要大於 1。在本模型中，推力不變而重量下降，推重比和向上淨加速度 (Net Acceleration) 便會上升。"]
       ],
-      note:"模型以相對單位表示推力和重量，忽略空氣阻力。目標範圍只適用於這個練習。", sources:[links.thrust],
+      note:"模型以相對單位表示推力和重量，忽略空氣阻力。目標範圍只適用於這個練習。", sources:[links.thrust,["NASA · 比衝","https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-impulse/"]],
       controls:[
         choice("power","推力設定 (Thrust Setting)","low",[["low","65%"],["mid","80%"],["full","100%"]]),
         choice("load","起飛重量 (Liftoff Weight)","standard",[["light","輕載"],["standard","標準"],["heavy","重載"]])
@@ -1994,8 +1994,8 @@ const rocketCourse = (() => {
       id:"staging", name:"分級工程", english:"Rocket Staging", title:"甩掉用完的第一級",
       brief:"以標準載荷跑一遍兩級模型，找到足以達到 1.80 速度指數的設定。",
       science:[
-        ["分級 (Staging)", "一級的推進劑用完後，可以拋下用過的結構，再由下一級加速。"],
-        ["質量比 (Mass Ratio)", "點火前質量除以點火後質量。對同一引擎而言，質量比愈大，理想情況下能帶來愈大的速度變化量。"],
+        ["分級 (Staging)", "第一級完成當段推進便關機，這個時點稱為主引擎關機 (Main Engine Cutoff, MECO)。級間分離後，第二級毋須再加速第一級的結構。"],
+        ["質量比 (Mass Ratio)", "在同一段點火中，用開始時的質量除以結束時的質量。載荷 (Payload) 或乾質量 (Dry Mass) 愈重，用相同推進劑時的質量比就愈小。"],
         ["速度變化量 (Delta-v)", "理想火箭方程給出 Δv = 排氣有效速度 × ln(質量比)。兩段加速的理想 Δv 可以相加。"]
       ],
       note:"相同的標準化排氣速度，相同的推進劑。圖中的質量與速度指數只用來比較兩種設定。", sources:[links.equation],
@@ -2023,11 +2023,11 @@ const rocketCourse = (() => {
       id:"launch", name:"發射流程", english:"Launch Sequence", title:"沿時間線追蹤一場發射",
       brief:"從發射台走到載荷分離。找出穿過稠密大氣、動壓達到峰值的階段。",
       science:[
-        ["發射前檢查 (Prelaunch Checks)", "地面團隊確認火箭狀態、天氣和航道。發射時機也要配合目標軌道。"],
-        ["最大動壓 (Max Q)", "動壓與空氣密度和速度的平方有關。愈飛愈快令動壓上升，空氣變稀薄時，動壓之後會下降。"],
-        ["發射與入軌 (Launch and Insertion)", "升空後逐步增加橫向速度。分級、拋整流罩、入軌和釋放載荷各有不同目的。"]
+        ["發射前檢查 (Prelaunch Checks)", "地面團隊確認火箭狀態、天氣和航道。發射窗口 (Launch Window) 也須配合目標軌道，例如地球自轉會改變發射場與目標軌道平面的相對位置。"],
+        ["最大動壓 (Max Q)", "動壓 (Dynamic Pressure) = ½ × 空氣密度 × 相對風速²。火箭加速時，相對風速增加，周圍空氣同時變稀薄。因此動壓通常先升後降。"],
+        ["發射與入軌 (Launch and Insertion)", "升空後火箭逐步轉向，建立入軌所需的橫向速度 (Horizontal Velocity)。第一級分離 (Stage Separation) 後，第二級繼續把載荷送入目標軌道。"]
       ],
-      note:"圖示採用典型兩級衛星任務。各事件的時間和高度會按火箭、載荷及任務而變。", sources:[links.timeline, links.falcon],
+      note:"圖示採用典型兩級衛星任務。各事件的時間和高度會按火箭、載荷及任務而變。", sources:[links.timeline, links.falcon,["NASA · 動壓","https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure-2/"]],
       controls:[
         choice("phase","選擇飛行階段 (Flight Phase)",0,[[0,"起飛"],[1,"最大動壓"],[2,"級間分離"],[3,"拋整流罩"],[4,"入軌"],[5,"載荷分離"]])
       ],
@@ -2042,10 +2042,10 @@ const rocketCourse = (() => {
       brief:"衛星已到達離地 400 km 的高度。選一個橫向速度，讓它保持近圓軌道。",
       science:[
         ["橫向速度 (Tangential Velocity)", "只升到太空高度，物件仍會掉回地面。向橫加速後，物件一邊受引力下墜，一邊持續越過地球彎曲的表面。"],
-        ["近地軌道 (Low Earth Orbit, LEO)", "地球上空約 400 km 的理想圓軌道，速度約為 7.67 km/s。高度不同，所需的圓軌道速度亦不同。"],
-        ["近地點與遠地點 (Perigee and Apogee)", "在同一高度，如果橫向速度較圓軌道稍快，遠地點通常會升高。太慢時，近地點可能落入大氣層甚至地面。"]
+        ["近地軌道 (Low Earth Orbit, LEO)", "離地 400 km 的理想圓軌道速度約為 7.67 km/s。圓軌道速度 (Circular Orbital Speed) 隨軌道半徑增加而下降，高軌道的衛星繞得較慢。"],
+        ["近地點與遠地點 (Perigee and Apogee)", "從圓軌道沿切線加速 (Prograde Burn)，當前位置成為新軌道的近地點，對側的遠地點升高。沿反方向稍減速時，則是對側的近地點降低。"]
       ],
-      note:"把地球當成球體，只計地球引力。起點的速度沿切線，並忽略空氣阻力。圖中的離地距離經放大。", sources:[links.orbit],
+      note:"把地球當成球體，只計地球引力。起點的速度沿切線，並忽略空氣阻力。圖中的離地距離經放大。", sources:[links.orbit,["NASA · 軌道轉移","https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/"]],
       controls:[
         choice("speed","橫向速度 (Tangential Speed)","slow",[["slow","7.35 km/s"],["circular","7.67 km/s"],["fast","8.10 km/s"]])
       ],
@@ -2065,8 +2065,8 @@ const rocketCourse = (() => {
       id:"recovery", name:"Falcon 9 回收", english:"Falcon 9 Recovery", title:"第一級降落在哪裏？",
       brief:"這次任務留給回收的推進劑只有 3 格。選一條可行的 Falcon 9 回收路線，再看看各步驟有何用途。",
       science:[
-        ["返航點火 (Boostback Burn)", "若選擇返回發射場，第一級需要改變方向，通常要為回收留更多推進劑。海上平台可在下游等待。"],
-        ["再入點火與柵格翼 (Entry Burn and Grid Fins)", "再入點火減慢第一級。進入較稠密的大氣後，柵格翼利用氣流控制方向和姿態。"],
+        ["返航點火 (Boostback Burn)", "返回發射場 (Return to Launch Site, RTLS) 要改為向陸地飛行，通常要預留較多推進劑。沿下游飛往無人回收船 (Drone Ship)，可少花一些推進劑改向。"],
+        ["再入點火與柵格翼 (Entry Burn and Grid Fins)", "再入點火降低助推器遇上稠密大氣時的速度，有助控制熱負荷 (Thermal Load)。柵格翼利用大氣氣流控制姿態 (Attitude) 和航向。"],
         ["着陸點火 (Landing Burn)", "引擎再次點火，完成最後一段減速。Falcon 9 用着陸支架支撐火箭，讓第一級直立停下。"]
       ],
       note:"格數只代表本次教學情境的相對代價。實際回收選擇也受任務能量、天氣及海面狀況影響。", sources:[links.recovery, links.falcon],
@@ -2081,12 +2081,12 @@ const rocketCourse = (() => {
       }
     },
     {
-      id:"catch", name:"Starship 塔接收", english:"Starship Tower Catch", title:"比較支架着陸和塔臂接收",
+      id:"catch", name:"Starship 塔臂接收", english:"Starship Tower Catch", title:"比較支架着陸和塔臂接收",
       brief:"你要回收一枚設計為在發射塔接收的 Super Heavy。選對方法，再決定下一個工程步驟。",
       science:[
         ["Falcon 9 支架着陸 (Legged Landing)", "Falcon 9 降落前展開第一級的着陸支架。助推器在陸地或海上平台停穩後，由支架承托重量。"],
-        ["Super Heavy 塔臂接收 (Tower Catch)", "引擎先減速，再由回收塔臂承托助推器。把部分回收設備放在地面，可省去助推器的着陸支架。"],
-        ["回收、檢查、再飛 (Recovery and Reflight)", "回收證明硬件帶得回來。再飛還要查看熱損傷和結構負荷，評估引擎及其他部件的狀態。"]
+        ["Super Heavy 塔臂接收 (Tower Catch)", "引擎先減速，塔臂再承托助推器。省去着陸支架可減少火箭的乾質量 (Dry Mass)，同時對回收位置及地面設備提出更高要求。"],
+        ["回收、檢查、再飛 (Recovery and Reflight)", "再飛前會檢查熱損傷、結構載荷 (Structural Loads) 和引擎狀態。縮短兩次飛行之間的周轉時間 (Turnaround Time)，才有機會把回收轉化為較高的發射頻率。"]
       ],
       note:"SpaceX 在 2026 年 12 月的第 16 次試飛回收了兩級。上面級先離軌 (Deorbit)，靠隔熱瓦 (Heat Shield Tiles) 保護飛船穿越大氣，最後由引擎減速，再交由塔臂接收。", sources:[links.flight16, links.starship],
       controls:[
@@ -2105,8 +2105,8 @@ const rocketCourse = (() => {
       id:"future", name:"未來任務", english:"Future Mission Lab", title:"為下一代任務選擇技術",
       brief:"這艘月球着陸器已到地球軌道，但還要補充推進劑才可出發。哪項技術最直接解決這次任務的瓶頸？",
       science:[
-        ["快速重用 (Rapid Reusability)", "縮短檢查、整備和地面作業，以及提高引擎和熱防護的耐用程度，有助較頻密地再飛。"],
-        ["在軌補給 (In-Space Refuelling)", "NASA 公布的 Starship 月球着陸器方案包括在地球軌道匯集低溫推進劑。儲存、交會和轉移都要經過驗證。"],
+        ["快速重用 (Rapid Reusability)", "再飛頻率取決於兩次飛行間要花多少時間做整備 (Refurbishment)。提高引擎和熱防護系統 (Thermal Protection System, TPS) 的耐用程度，可減少拆檢或更換工作。"],
+        ["在軌補給 (In-Space Refuelling)", "Starship 登月方案要在地球軌道匯集低溫推進劑 (Cryogenic Propellant)。除了交會對接，還要控制熱量進入貯箱，以減少液體蒸發損失 (Boil-off)。"],
         ["負責任的飛行 (Responsible Operations)", "更頻密地發射，也要管理升空與回收的噪音和地面影響。完成任務的上面級要妥善處置，以減少軌道碎片 (Orbital Debris)。"]
       ],
       note:"這是技術方向與任務取捨，時間表會隨試飛、認證和任務設計更新。", sources:[links.lander,links.starship,links.debris],
@@ -2465,9 +2465,9 @@ const semiconductorCourse = (() => {
       id:"silicon", name:"從矽到晶圓", english:"Silicon to Wafer", title:"選擇半導體的載子",
       brief:"從原材料出發，認識晶圓和載子。試用摻雜 (Doping) 製造電子為主的 N 型矽。",
       science:[
-        ["矽與晶圓 (Silicon and Wafer)","從含二氧化矽的原料提取矽，提純後培育成單晶矽錠 (Single-crystal Ingot)。矽錠切成薄片，經研磨和拋光便成為晶圓。"],
+        ["矽與晶圓 (Silicon and Wafer)","從二氧化矽 (Silicon Dioxide) 原料提取並提純矽，培育成單晶矽錠 (Single-crystal Ingot)。切片和拋光後，晶圓便可承載微細的電晶體結構。"],
         ["電子與電洞 (Electrons and Holes)","電子可以在晶體內移動。當電子離開原來的位置，留下的空缺稱為電洞；它在電路中表現得像能移動的正電荷。"],
-        ["摻雜 (Doping)","加入微量磷可形成 N 型矽，電子是多數載子；加入微量硼可形成 P 型矽，電洞是多數載子。可控制的導電性是半導體有用的原因。"]
+        ["摻雜 (Doping)","加入微量磷可形成 N 型矽 (N-type Silicon)，電子是多數載子 (Majority Carrier)；加入硼可形成 P 型矽 (P-type Silicon)，以電洞為主。"]
       ],
       note:"圖中的粒子只用來比較多數載子。N 型和 P 型材料整體仍可保持電中性。", sources:[ASML,MIT],
       controls:[choice("dopant","加入甚麼？ (Dopant)","pure",[["pure","不摻雜"],["boron","加硼 (B)"],["phosphorus","加磷 (P)"]])],
@@ -2482,11 +2482,11 @@ const semiconductorCourse = (() => {
       id:"transistors", name:"電晶體與邏輯", english:"Transistors and Logic", title:"讓兩個電晶體反轉一個訊號",
       brief:"你手上有一個 CMOS 反相器 (Inverter)。改變輸入，把輸出拉到高電位，即邏輯 1。",
       science:[
-        ["電晶體 (Transistor)","MOSFET 的閘極 (Gate) 電壓會控制源極 (Source) 與汲極 (Drain) 之間是否有容易導電的通道，讓電晶體像開關一樣工作。"],
-        ["互補式金氧半導體 (CMOS)","反相器把一個 PMOS 接在輸出與電源之間，把一個 NMOS 接在輸出與地之間。兩者的閘極接收同一個輸入。"],
+        ["電晶體 (Transistor)","在金氧半場效電晶體 (MOSFET) 中，閘極 (Gate) 電壓控制源極 (Source) 和汲極 (Drain) 之間的導電通道 (Channel)。以 NMOS 為例，閘極對源極電壓要足夠高，通道才會導通。"],
+        ["互補式金氧半導體 (CMOS)","PMOS 作為上拉 (Pull-up)，把輸出接到電源；NMOS 作為下拉 (Pull-down)，把輸出接到地。兩者的閘極接收同一個輸入。"],
         ["反相器 (Inverter)","輸入 0 時，PMOS 導通，將輸出拉高。輸入 1 時，NMOS 導通，將輸出拉低。組合不同的邏輯閘 (Logic Gates)，就能處理更複雜的運算。"]
       ],
-      note:"用理想開關表示穩定的 0 和 1。真正的電晶體有切換時間，切換期間也會消耗能量。", sources:[MIT,["MIT · CMOS 反相器","https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/233ad45634556a336043aafac36b0880_MIT6_012F09_lec14.pdf#page=8"]],
+      note:"模型只顯示穩定的 0 和 1。輸出翻轉時，需要對負載電容 (Load Capacitance) 充放電，因此有傳播延遲 (Propagation Delay)，也要消耗能量。", sources:[MIT,["MIT · CMOS 反相器","https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/233ad45634556a336043aafac36b0880_MIT6_012F09_lec14.pdf#page=8"]],
       controls:[choice("input","輸入 (Input)","high",[["low","0 · 低電位"],["high","1 · 高電位"]])],
       evaluate({input}) {
         const pass = input === "low";
@@ -2499,11 +2499,11 @@ const semiconductorCourse = (() => {
       id:"design", name:"晶片設計", english:"Chip Design", title:"在速度和功耗之間找平衡",
       brief:"替電池供電的溫度記錄器選擇電路。每次運算要在 35 µs 內完成，工作時的功耗最多 1.40 mW。",
       science:[
-        ["從規格到邏輯 (Specification to Logic)","先訂出功能、速度和功耗要求，再用暫存器傳輸層級 (RTL) 描述數碼電路。工程師會用測試情境驗證行為。"],
-        ["綜合與佈局 (Synthesis and Layout)","電子設計自動化 (EDA) 工具把 RTL 轉成邏輯閘，再安排位置和連線 (Place and Route)，檢查訊號能否及時到達。"],
+        ["從規格到邏輯 (Specification to Logic)","設計會同時衡量功耗、效能和面積 (Power, Performance and Area, PPA)。用暫存器傳輸層級 (Register-Transfer Level, RTL) 描述數碼電路，再驗證功能。"],
+        ["綜合與佈局 (Synthesis and Layout)","電子設計自動化 (EDA) 工具把 RTL 轉成邏輯閘，再做佈局與佈線 (Place and Route)。時序分析 (Timing Analysis) 會找出最慢的關鍵路徑 (Critical Path)，檢查訊號能否趕在下一個時脈週期前到達。"],
         ["交付製造 (Tape-out)","確認電路符合功能、時序和製造規則後，團隊把版圖資料交付製造。無廠設計公司 (Fabless) 可委託晶圓代工廠 (Foundry) 生產。"]
       ],
-      note:"模型的週期數與功耗是教學用假設。延遲 = 週期數 ÷ 時脈頻率；真正功耗還受電壓、負載和製程等影響。", sources:[BUSINESS,SIA],
+      note:"模型的週期數與功耗是教學用假設。延遲 = 週期數 ÷ 時脈頻率；真正功耗還受電壓、負載和製程等影響。", sources:[BUSINESS,SIA,["Synopsys · 功耗、效能與面積","https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html"]],
       controls:[
         choice("architecture","運算方式 (Architecture)","serial",[["serial","串行運算"],["parallel","並行運算"]]),
         choice("clock","時脈 (Clock)","24",[["24","24 MHz"],["48","48 MHz"],["96","96 MHz"]])
@@ -2520,9 +2520,9 @@ const semiconductorCourse = (() => {
       id:"fabrication", name:"晶圓製造", english:"Wafer Fabrication", title:"把圖案從光阻轉到薄膜",
       brief:"逐步查看製程剖面。找出真正移除外露薄膜、把圖案轉移到晶圓上的一步。",
       science:[
-        ["沉積與光刻 (Deposition and Lithography)","先在晶圓上形成薄膜，再塗上光阻 (Photoresist)。以深紫外光 (DUV) 或極紫外光 (EUV) 等系統曝光，再顯影，露出指定區域。"],
+        ["沉積與光刻 (Deposition and Lithography)","形成薄膜後，先塗上光阻 (Photoresist)。曝光把光罩 (Photomask) 的圖案轉到光阻，顯影 (Development) 露出指定區域。不同層可選用深紫外光 (Deep Ultraviolet, DUV) 或極紫外光 (Extreme Ultraviolet, EUV)。"],
         ["蝕刻與摻雜 (Etching and Doping)","蝕刻移除露出的材料。製造電晶體時，也可用離子植入 (Ion Implantation) 把指定區域摻雜，改變導電性。"],
-        ["互連與平坦化 (Interconnect and Planarisation)","在電晶體上方製造多層金屬線。化學機械平坦化 (CMP) 讓表面更平整，便於再製作下一層。"]
+        ["互連與平坦化 (Interconnect and Planarisation)","用金屬佈線及導通孔 (Vias) 連接各層。化學機械平坦化 (CMP) 讓表面平整，下一層還要精確對位 (Overlay)，導通孔才能對上上一層的金屬線。"]
       ],
       note:"這是正光阻配合減材蝕刻的簡化示例。實際製程按所需薄膜、圖案和元件調整步驟。", sources:[ASML,["SIA · 薄膜、蝕刻與平坦化","https://www.semiconductors.org/semiconductors-101/how-are-semiconductors-made/stage-3-front-end-manufacturing/"]],
       controls:[choice("process","製程工序 (Process Step)","film",[["film","沉積與塗膠"],["expose","曝光"],["develop","顯影"],["etch","蝕刻"],["wire","金屬互連"]])],
@@ -2538,10 +2538,10 @@ const semiconductorCourse = (() => {
       brief:"用標準製程比較兩種晶粒面積。找出可以把估算良率推到 90% 或以上的方案。",
       science:[
         ["晶粒與晶圓測試 (Die and Wafer Sort)","同一塊晶圓上有很多重複的電路。探針卡 (Probe Card) 逐一接觸晶粒的測試接點，量度哪些晶粒符合規格。"],
-        ["良率 (Yield)","良率是通過測試的比例。在相同缺陷密度下，較大的晶粒通常較容易碰到缺陷，每片晶圓也排得較少。"],
+        ["良率 (Yield)","良率是通過測試的比例。缺陷密度 (Defect Density) 相同時，較大的晶粒更容易遇到缺陷，每片晶圓的總晶粒數 (Gross Dies per Wafer) 也較少。"],
         ["每顆合格晶粒的成本 (Cost per Good Die)","同一片晶圓的製造成本要由合格晶粒分攤。電路面積、製程缺陷和封裝測試成本都會影響最終成本。"]
       ],
-      note:"假設缺陷獨立隨機分佈，並以 e^(−缺陷密度 × 面積) 估算良率。每片假設可排晶粒的面積為 58,000 mm²。晶圓圖只顯示縮小的樣本。", sources:[BUSINESS,["大學教材 · 晶粒缺陷與良率模型","https://staff-old.najah.edu/sites/default/files/Lec29.pdf#page=8"]],
+      note:"以卜瓦松良率模型 (Poisson Yield Model) 假設缺陷隨機分佈，估算零缺陷的比例 e^(−缺陷密度 × 面積)。每片的可用面積設為 58,000 mm²；圖中是縮小示意。", sources:[BUSINESS,["大學教材 · 晶粒缺陷與良率模型","https://staff-old.najah.edu/sites/default/files/Lec29.pdf#page=8"]],
       controls:[
         choice("size","晶粒面積 (Die Area)","large",[["compact","80 mm²"],["large","160 mm²"]]),
         choice("quality","缺陷密度 (Defect Density)","baseline",[["baseline","標準製程"],["higher","缺陷較多"]])
@@ -2560,8 +2560,8 @@ const semiconductorCourse = (() => {
       id:"packaging", name:"封裝與驗證", english:"Packaging and Final Test", title:"讓晶粒接到電路板",
       brief:"溫度記錄器需要至少 28 個電氣接點，封裝預算只有 1 格。選封裝，並決定出貨前要做甚麼。",
       science:[
-        ["晶粒切割與連接 (Dicing and Die Attach)","晶圓切成個別晶粒後，將晶粒固定於封裝內。可用導線接合 (Wire Bonding) 或覆晶接合 (Flip Chip) 建立電氣連接。"],
-        ["封裝 (Package)","封裝提供接點、機械保護和散熱路徑。QFN 的接點沿底部邊緣分佈；BGA 的焊球排成陣列。小晶片 (Chiplets) 可在同一封裝中分工。"],
+        ["晶粒切割與連接 (Dicing and Die Attach)","切割後，導線接合 (Wire Bonding) 用細線連接晶粒和封裝載板 (Package Substrate)；覆晶接合 (Flip Chip) 把晶粒翻面，以凸塊 (Bumps) 直接接上載板。"],
+        ["封裝 (Package)","封裝提供保護和散熱路徑。無引腳方形扁平封裝 (QFN) 的接點沿底邊分佈；球柵陣列封裝 (BGA) 的底部焊球排成陣列，可容納更多接點。"],
         ["封裝後測試 (Final Test)","封裝完成後再測量功能和電氣表現，找出組裝時引入的問題。合格晶片才交付給產品製造商。"]
       ],
       note:"每種封裝的接點數與成本均為這次挑戰的設定。實際選型也要考慮散熱、可靠度和電路板設計。", sources:[PACKAGING,SIA],
@@ -2584,18 +2584,18 @@ const semiconductorCourse = (() => {
       science:[
         ["電路板與韌體 (PCB and Firmware)","封裝晶片焊接到印刷電路板 (PCB)。微控制器 (MCU) 結合處理器、記憶體和周邊介面，由韌體控制讀取感測器、儲存資料和休眠。"],
         ["按用途選晶片 (Chip Selection)","手機可用系統單晶片 (SoC) 整合處理器和圖像功能；DRAM 保存正在使用的資料，NAND 快閃記憶體在斷電後仍保存檔案；電動車也會用功率半導體 (Power Semiconductors) 控制電能。"],
-        ["整機驗證 (System Validation)","晶片合格只是其中一步。上市前要用整台裝置驗證供電、韌體、溫度、通訊及使用情境。"]
+        ["整機驗證 (System Validation)","晶片出貨測試只覆蓋晶片本身。整機還要量度休眠電流 (Sleep Current)，測試低電量時的啟動和功能，確認實際續航是否符合要求。"]
       ],
-      note:"假設每次取樣用 12 ms，工作時 7 mA、休眠時 25 µA。續航只用平均電流估算，未計電池自放電、感測器或無線傳輸耗電。", sources:[SIA,["SIA · 晶片類型與應用","https://www.semiconductors.org/dza4ep7j490hywp8tfdm6ryfbvse/"]],
+      note:"工作時間比例 (Duty Cycle) 決定工作電流和休眠電流各佔多少。模型每次取樣 12 ms，工作時 7 mA、休眠時 25 µA，未計電池自放電或其他元件耗電。", sources:[SIA,["SIA · 晶片類型與應用","https://www.semiconductors.org/dza4ep7j490hywp8tfdm6ryfbvse/"]],
       controls:[
-        choice("profile","韌體模式 (Firmware)","run",[["run","持續運行"],["sleep","採樣後休眠"]]),
-        choice("interval","採樣間隔 (Sampling Interval)","1",[["1","1 秒"],["30","30 秒"],["120","120 秒"]])
+        choice("profile","韌體模式 (Firmware)","run",[["run","持續運行"],["sleep","取樣後休眠"]]),
+        choice("interval","取樣間隔 (Sampling Interval)","1",[["1","1 秒"],["30","30 秒"],["120","120 秒"]])
       ],
       evaluate({profile,interval}) {
         const {period,duty,current,days} = productNumbers(profile,interval);
         const pass = days >= 250 && period <= 30;
-        return response(pass,pass ? "每 30 秒喚醒並取樣一次，完成後休眠。頻率和續航都達標，原型可以交去做整機測試了。"
-          : period > 30 ? "續航以外也要照顧採樣頻率。每兩分鐘才量一次，會超過 30 秒上限。" : "耗電太高。試加上休眠，或延長兩次採樣之間的時間。",
+        return response(pass,pass ? "每 30 秒喚醒並取樣一次，完成後休眠。取樣頻率和續航都達標，原型可以進入整機測試。"
+          : period > 30 ? "續航以外也要照顧取樣頻率。每兩分鐘才量一次，會超過 30 秒上限。" : "耗電太高。試加上休眠，或延長兩次採樣之間的時間。",
           profile === "sleep" ? "韌體定時喚醒微控制器，取樣和儲存後便進入低功耗休眠。" : "微控制器在兩次讀數之間依然全速運作。",
           [row("平均電流 (Average Current)",(current*1000).toFixed(1)+" µA"),row("估算續航 (Battery Life)",days.toFixed(1)+" 天",days/420),row("工作時間比例 (Duty Cycle)",(duty*100).toFixed(2)+"%")]);
       }
@@ -2928,24 +2928,24 @@ const industryBriefs = {
   f1: {
     preview:"從主動空力到 2030 動力單元，看看賽車廠商各自負責甚麼。",
     intro:"從 2026 賽車的新設計出發，看看車隊如何分配能量、調整空力，以及下一輪規則會改變甚麼。",
-    companiesIntro:"車隊設計底盤、營運賽車；動力單元 (Power Unit) 可由自己研發，也可向另一家廠商採購。",
+    companiesIntro:"車隊負責底盤 (Chassis) 及賽車營運。原廠車隊 (Works Team) 可與自家動力部門同步開發，客戶車隊 (Customer Team) 則向供應商採購動力單元。",
     trends:[
       {
         name:"混合動力與能量管理", english:"Hybrid Energy Management", status:"2027–28 · 調整獲通過",
         detail:"在 2026 年的新混合動力架構下，車手需要更仔細管理每圈電量。2027 至 2028 年的規則調整會逐步重配內燃機與電能回收系統 (ERS) 的輸出，讓車隊有更大空間管理能量。",
-        watch:"留意車手在哪些路段回收電能，又在哪些出彎或直路加速時釋放。",
+        watch:"比較各路段的能量回收 (Energy Harvesting) 和電能釋放 (Deployment)，尤其是入彎煞車與出彎加速時。",
         source:["Formula 1 · 2027–28 規則調整","https://www.formula1.com/en/latest/article/fias-wmsc-ratifies-f1-regulatory-changes-for-2027-and-2028.ACyRcPvBKo8LRiOleCSJU"]
       },
       {
         name:"主動空氣動力學", english:"Active Aerodynamics", status:"2026 · 已採用",
         detail:"前翼和尾翼可在指定路段切換至低阻力設定，過彎時則維持下壓力。接下來的工程重點是把翼面切換、電力輸出與車身平衡配合好。",
-        watch:"用直路速度配合彎速觀察成效。尾速提高之後，也要看入彎時的穩定性。",
+        watch:"把直路尾速 (Top Speed) 和入彎穩定性一起比較，才看得出翼面切換的取捨。",
         source:["Formula 1 · 主動空力術語","https://www.formula1.com/en/latest/article/explained-the-new-key-terms-for-formula-1s-new-for-2026-rules.3T5BU6TC9quGcIpGzoWkY0"]
       },
       {
         name:"V8 混合動力與可持續燃料", english:"V8 Hybrid and Sustainable Fuel", status:"2030 · 框架已批准",
         detail:"國際汽車聯會 (FIA) 批准的框架包括 2.1 公升渦輪增壓 V8、混合動力與先進可持續燃料。技術細則仍待制定，動力系統和底盤設計都會受它們影響。",
-        watch:"留意最終電力輸出、重量和燃料規格。評估燃料也要看原料和製造過程的排放。",
+        watch:"留意最終電力輸出、重量和燃料規格。評估燃料可比較生命週期排放 (Life-cycle Emissions)，把原料、製造和使用一併算入。",
         source:["FIA · 2030 動力單元框架","https://www.fia.com/news/rally-super-licences-and-new-era-v8s-formula-1-confirmed-final-fia-world-motor-sport-council"]
       }
     ],
@@ -2966,19 +2966,19 @@ const industryBriefs = {
       {
         name:"由回收到例行再飛", english:"Recovery to Reflight", status:"第一級已投入營運 · 整箭仍在試飛",
         detail:"Falcon 9 已把第一級回收用於商業任務。Starship 第 16 次試飛回收了兩級。要把整箭回收變成例行再飛，還要縮短隔熱瓦 (Heat Shield Tiles)、引擎和結構的檢查與整備時間。",
-        watch:"追蹤同一件飛行硬件的再飛次數、兩次飛行之間的時間，以及要更換多少部件。",
+        watch:"追蹤同一件飛行硬件的再飛次數、周轉時間 (Turnaround Time)，以及每次檢修需要更換多少部件。",
         source:["SpaceX · Starship 第 16 次試飛","https://www.spacex.com/launches/starship-flight-16/"]
       },
       {
         name:"在軌補給", english:"In-Orbit Refuelling", status:"任務架構 · 待完整示範",
-        detail:"SpaceX 的登月方案規劃在近地軌道 (LEO) 匯集低溫推進劑，再補給登月器。工程難點包括長時間儲存、交會對接，以及在微重力下可靠地轉移液體。",
+        detail:"SpaceX 的登月方案規劃在近地軌道 (LEO) 匯集低溫推進劑，再補給登月器。工程難點包括長時間儲存、交會對接 (Rendezvous and Docking)，以及在微重力 (Microgravity) 下可靠地轉移液體。",
         watch:"分清同一艘飛船內的轉移試驗、兩艘飛船之間的補給，以及多次補給的完整任務示範。",
         source:["NASA · 登月器與在軌補給方案","https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/"]
       },
       {
         name:"多次發射組成登月任務", english:"Multi-Launch Lunar Missions", status:"任務架構 · 待完整示範",
         detail:"NASA 公布的近期 Blue Moon 登月方案採用多個轉移級 (Transfer Stages)，在軌對接後分段推進。Starship 方案則透過軌道補給為登月器加注。兩者需要協調不同的發射、對接及人員轉乘。",
-        watch:"比較所需發射和對接次數、任務時機的彈性，以及無人示範的進度。",
+        watch:"比較所需發射和對接次數、發射窗口 (Launch Window) 的彈性，以及無人飛行示範 (Uncrewed Demonstration) 的進度。",
         source:["NASA · Blue Origin 與 SpaceX 任務設計","https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/"]
       }
     ],
@@ -2996,20 +2996,20 @@ const industryBriefs = {
     trends:[
       {
         name:"電晶體與背面供電", english:"Gate-All-Around and Backside Power", status:"製程已導入 · 擴大量產",
-        detail:"環繞閘極 (GAA) 用閘極包住通道，改善控制能力。背面供電 (Backside Power Delivery) 將部分電源走線移到晶圓背面，騰出正面的訊號走線空間，也可減少供電路徑上的電壓下降。",
+        detail:"環繞閘極 (GAA) 用閘極包住通道，改善控制能力。背面供電 (Backside Power Delivery) 將部分電源走線移到晶圓背面，騰出正面的訊號走線空間，也可減少供電路徑上的電阻壓降 (IR Drop)。",
         watch:"比較同功耗下的效能、可量產產品，以及良率和產能。製程節點名稱本身不足以比較。",
         source:["Intel Foundry · 18A 的 RibbonFET 與 PowerVia","https://www.intel.com/content/www/us/en/foundry/process/18a.html"]
       },
       {
         name:"小晶片、高頻寬記憶體與先進封裝", english:"Chiplets, HBM and Advanced Packaging", status:"已用於產品 · 整合密度提高",
         detail:"小晶片 (Chiplets) 可用不同製程製造，再封在一起。高頻寬記憶體 (HBM) 把 DRAM 晶粒疊起來，放在處理器附近，提供更大的資料頻寬。封裝團隊也要解決散熱和多晶粒良率問題。",
-        watch:"比較記憶體頻寬、封裝散熱、每套合格模組的成本，以及供應量。",
+        watch:"比較記憶體頻寬 (Memory Bandwidth) 和封裝散熱。最終還要看整合良率 (Assembly Yield) 和每套合格模組的成本。",
         source:["台積電 · 3DFabric 先進封裝","https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm"]
       },
       {
         name:"高數值孔徑極紫外光刻", english:"High-NA EUV Lithography", status:"設備已推出 · 導入按製程而異",
         detail:"提高數值孔徑 (Numerical Aperture, NA) 有助用光刻印出更細的圖案。高數值孔徑 EUV 可在部分關鍵層減少多重圖案化 (Multi-patterning) 的步驟，晶圓廠仍要衡量設備、流程和成本。",
-        watch:"看技術用於哪些層、每小時可處理多少晶圓，以及每顆合格晶粒的成本。",
+        watch:"看新技術用於哪些層、晶圓處理量 (Wafer Throughput)，以及每顆合格晶粒的成本 (Cost per Good Die)。",
         source:["ASML · 高數值孔徑 EUV","https://www.asml.com/en/company/stories/2024/5-things-high-na-euv"]
       }
     ],
