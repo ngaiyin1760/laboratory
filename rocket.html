@@ -6,7 +6,7 @@
   <title>Laboratory · 火箭科學</title>
   <script>
     const chapter = location.hash.slice(1);
-    const sections = new Set(["anatomy","progress","thrust","staging","launch","orbit","recovery","catch","future"]);
+    const sections = new Set(["anatomy","progress","thrust","staging","launch","orbit","recovery","catch","future","industry"]);
     const destination = location.protocol === "file:" ? "./index.html" : "./";
     location.replace(destination + location.search + (sections.has(chapter) ? "#rocket/" + chapter : "#rocket"));
   </script>
